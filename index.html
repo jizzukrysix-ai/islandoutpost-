@@ -3,26 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0a0002">
-<title>ANANDU EARNING HUB</title>
+<meta name="theme-color" content="#070002">
+<title>VIRAL LEAKS HUB 😍💋</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <style>
 :root {
   --bg-color: #070002;
-  --card-bg: rgba(25, 5, 8, 0.75);
-  --border-color: rgba(255, 75, 95, 0.2);
+  --card-bg: rgba(26, 6, 10, 0.85);
+  --border-color: rgba(255, 42, 77, 0.25);
   --accent-red: #ff2a4d;
-  --accent-glow: rgba(255, 42, 77, 0.5);
+  --accent-dark: #9e001c;
+  --accent-glow: rgba(255, 42, 77, 0.45);
+  --success-green: #10b981;
   --text-main: #ffffff;
-  --text-muted: #b0a4a7;
+  --text-muted: #b8a9ac;
   --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
 
 html, body {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   font-family: var(--font);
   background: var(--bg-color);
@@ -35,14 +40,14 @@ html, body {
 
 #app {
   width: 100%;
-  max-width: 420px;
+  max-width: 430px;
   min-height: 100vh;
-  padding: 20px 16px;
+  padding: 24px 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at top, #1f030a 0%, #070002 70%);
+  background: radial-gradient(circle at top center, #26040d 0%, #070002 75%);
 }
 
 .main-container {
@@ -50,141 +55,249 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  animation: fadeIn 0.6s ease-out;
+  gap: 14px;
+  animation: fadeIn 0.5s ease-out;
 }
 
 /* Top Welcome Badge */
 .welcome-badge {
-  background: rgba(255, 42, 77, 0.08);
-  border: 1px solid rgba(255, 42, 77, 0.3);
+  background: rgba(255, 42, 77, 0.1);
+  border: 1px solid rgba(255, 42, 77, 0.35);
   color: #ff99ab;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2px;
-  padding: 6px 20px;
-  border-radius: 20px;
+  letter-spacing: 1.8px;
+  padding: 6px 18px;
+  border-radius: 50px;
   text-transform: uppercase;
   box-shadow: 0 0 15px rgba(255, 42, 77, 0.15);
 }
 
-/* Glowing Circle Image */
-.circle-img-container {
+/* Main Headings */
+.header-group {
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+.hub-title {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  margin: 0 0 6px 0;
+  background: linear-gradient(180deg, #ffffff 35%, #ff99ab 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hub-subheading {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Center Thumbnail Frame */
+.thumbnail-wrapper {
   position: relative;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
+  width: 100%;
+  border-radius: 18px;
   padding: 3px;
-  background: linear-gradient(135deg, #ff2a4d, #700015);
-  box-shadow: 0 0 30px var(--accent-glow), inset 0 0 15px rgba(255, 42, 77, 0.5);
-  animation: pulseGlow 3s infinite alternate;
+  background: linear-gradient(135deg, #ff2a4d, #4a000e, #ff2a4d);
+  box-shadow: 0 12px 32px rgba(255, 42, 77, 0.25);
   margin: 4px 0;
 }
 
-.circle-img {
+.thumbnail-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #120205;
+}
+
+.thumbnail-img {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
   object-fit: cover;
-  background: #110003;
+  display: block;
 }
 
-/* Title Header */
-.hub-title {
-  font-size: 26px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  margin: 0;
-  text-align: center;
-  background: linear-gradient(180deg, #ffffff 30%, #ff99ab 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.thumbnail-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(7, 0, 2, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
-.sub-text {
-  font-size: 13px;
-  color: var(--text-muted);
-  text-align: center;
-  margin: -8px 0 4px 0;
-}
-
-/* Divider Line */
-.divider {
-  width: 60px;
-  height: 3px;
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: var(--accent-red);
-  border-radius: 2px;
-  box-shadow: 0 0 10px var(--accent-red);
-  margin: 4px 0 12px 0;
+  box-shadow: 0 0 8px var(--accent-red);
 }
 
-/* Info Box matching screenshot */
+.status-dot.unlocked {
+  background: var(--success-green);
+  box-shadow: 0 0 8px var(--success-green);
+}
+
+/* Info & Instructions Card */
 .info-card {
   width: 100%;
   background: var(--card-bg);
   border: 1px solid var(--border-color);
   backdrop-filter: blur(16px);
   border-radius: 16px;
-  padding: 18px;
+  padding: 16px 18px;
   text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
 
-.info-card h4 {
-  margin: 0 0 8px 0;
+.info-subheading {
+  margin: 0 0 6px 0;
   font-size: 15px;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.3px;
 }
 
-.info-card p {
-  margin: 0;
+.info-text {
+  margin: 0 0 14px 0;
   font-size: 13px;
   color: var(--text-muted);
   line-height: 1.5;
 }
 
-/* Action Button (Watch Ads / Join Telegram) */
-.action-btn {
+/* 5-Step Progress Indicator */
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #ff99ab;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.step-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.step-bar {
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.step-bar.completed {
+  background: linear-gradient(90deg, #ff2a4d, #ff6b84);
+  box-shadow: 0 0 10px rgba(255, 42, 77, 0.6);
+}
+
+.step-bar.all-done {
+  background: linear-gradient(90deg, #059669, #10b981);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+}
+
+/* Action Buttons Container */
+.actions-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+/* Watch Ads Button */
+.watch-btn {
   width: 100%;
   background: linear-gradient(135deg, #ff2a4d, #b30024);
-  border: 1px solid rgba(255, 153, 171, 0.4);
+  border: 1px solid rgba(255, 153, 171, 0.45);
   color: #fff;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 15px;
-  padding: 16px 20px;
-  border-radius: 16px;
+  padding: 15px 20px;
+  border-radius: 14px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  box-shadow: 0 8px 25px var(--accent-glow);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 24px var(--accent-glow);
+  transition: transform 0.2s ease, opacity 0.2s ease;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
-.action-btn:active {
+.watch-btn:active:not(:disabled) {
   transform: scale(0.97);
 }
 
-.action-btn.success {
+.watch-btn:disabled {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #8c7d80;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Join Telegram Button (Locked until 5 ads watched) */
+.join-btn {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #7d6e71;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 15px 20px;
+  border-radius: 14px;
+  cursor: not-allowed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.join-btn.unlocked {
   background: linear-gradient(135deg, #059669, #10b981);
-  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+  border: 1px solid rgba(167, 243, 208, 0.5);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.45);
+  animation: pulseSuccess 2s infinite;
+}
+
+.join-btn.unlocked:active {
+  transform: scale(0.97);
 }
 
 .footer-note {
-  font-size: 11px;
-  color: #7a6d71;
+  font-size: 12px;
+  color: #8f8083;
   text-align: center;
-  margin-top: 4px;
+  line-height: 1.45;
+  margin-top: 2px;
 }
 
 /* Toast Notification */
@@ -193,18 +306,21 @@ html, body {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: #140206;
-  border: 1px solid rgba(255, 42, 77, 0.5);
+  background: #1a0409;
+  border: 1px solid rgba(255, 42, 77, 0.6);
   color: #fff;
-  padding: 10px 20px;
-  border-radius: 25px;
+  padding: 11px 20px;
+  border-radius: 50px;
   font-size: 13px;
+  font-weight: 600;
   opacity: 0;
   pointer-events: none;
   transition: all 0.3s ease;
-  z-index: 99;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+  z-index: 999;
+  white-space: nowrap;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);
 }
+
 #toast.on {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
@@ -215,9 +331,10 @@ html, body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes pulseGlow {
-  0% { box-shadow: 0 0 20px rgba(255, 42, 77, 0.4); }
-  100% { box-shadow: 0 0 35px rgba(255, 42, 77, 0.8); }
+@keyframes pulseSuccess {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 </style>
 </head>
@@ -225,126 +342,248 @@ html, body {
 
 <div id="app">
   <div class="main-container">
-    <div class="welcome-badge">Welcome to our community</div>
+    <!-- Top Badge -->
+    <div class="welcome-badge">Official VIP Access</div>
 
-    <!-- Circle Image with Glowing Ring -->
-    <div class="circle-img-container">
-      <img src="https://i.ibb.co/LzVwQRyh/increase-money-grow-Money.jpg" alt="Vicky Hub" class="circle-img">
+    <!-- Main Title & Subheading -->
+    <div class="header-group">
+      <h1 class="hub-title">VIRAL LEAKS HUB 😍💋</h1>
+      <p class="hub-subheading">Daily leak insta viral video 🔗 </p>
     </div>
 
-    <h1 class="hub-title">EARNING TUTORIAL HUB 📈</h1>
-    <div class="sub-text">Join our community for updates and insights.</div>
-    <div class="divider"></div>
+    <!-- Center Thumbnail Image -->
+    <div class="thumbnail-wrapper">
+      <div class="thumbnail-inner">
+        <img 
+          src="https://i.ibb.co/43F8YVc/b5590eff-efb3-4ff7-b791-cd706aea9a6e.jpg" 
+          alt="Earning Hub Thumbnail" 
+          class="thumbnail-img"
+        >
+        <div class="thumbnail-badge">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="badgeStatusText">Group Link Locked</span>
+        </div>
+      </div>
+    </div>
 
-    <!-- Info Box -->
+    <!-- Subheading, Text & 5-Ad Progress Card -->
     <div class="info-card">
-      <h4>ANANDHU EARNING 💸</h4>
-      <p>Join our Telegram community to stay connected and receive the latest updates.</p>
+      <h2 class="info-subheading">Unlock Private Telegram Group</h2>
+      <p class="info-text">
+        Watch 5 short sponsor ads below to verify your access. Once all 5 ads are completed, the direct Telegram Group invite button will unlock automatically.
+      </p>
+
+      <div class="progress-header">
+        <span>Verification Progress</span>
+        <span id="progressCountText">0 / 5 Completed</span>
+      </div>
+      <div class="step-bars">
+        <div class="step-bar" id="step-1"></div>
+        <div class="step-bar" id="step-2"></div>
+        <div class="step-bar" id="step-3"></div>
+        <div class="step-bar" id="step-4"></div>
+        <div class="step-bar" id="step-5"></div>
+      </div>
     </div>
 
-    <!-- Watch Ads / Join Button -->
-    <button class="action-btn" id="actionBtn" onclick="handleMainAction()">
-      <span>▶</span> <span id="btnText">Watch Ads (0/5)</span>
-    </button>
+    <!-- Action Buttons -->
+    <div class="actions-wrapper">
+      <!-- Step 1: Watch 5 Ads Button -->
+      <button class="watch-btn" id="watchAdBtn" onclick="handleWatchAd()">
+        <span id="watchBtnIcon">▶</span>
+        <span id="watchBtnText">Watch Ads (0/5)</span>
+      </button>
 
-    <div class="footer-note" id="footerNote">ഗ്രൂപ്പിൽ ജോയിൻ ചെയ്യാൻ മുകളിലുള്ള ADS കാണുക. അതിനുശേഷം ഗ്രൂപ്പിൽ ഡയറക്ട് ജോയിൻ ആകുന്നതാണ്</div>
+      <!-- Step 2: Join Telegram Group Button (Unlocks only after 5 ads) -->
+      <button class="join-btn" id="joinGroupBtn" onclick="handleJoinGroup()">
+        <span id="joinBtnIcon">🔒</span>
+        <span id="joinBtnText">Join Telegram Group</span>
+      </button>
+    </div>
+
+    <!-- Footer Note -->
+    <div class="footer-note" id="footerNote">
+      Watch 5 ads and you get Leak videos 🔗😍.
+    </div>
   </div>
 </div>
 
 <div id="toast"></div>
 
 <script>
-(function(){
+(function() {
   "use strict";
 
-  // 5 വ്യത്യസ്ത ആഡ് ബ്ലോക്ക് ഐഡികൾ
+  // 5 Adsgram Block IDs
   var ADSGRAM_BLOCK_IDS = [
-    'int-58239', // Ad 1
-    '58240',     // Ad 2
-    '58241',     // Ad 3
-    '58166',     // Ad 4
-    'int-58242'  // Ad 5
+    "int-58239", // Ad 1
+    "58240",     // Ad 2
+    "58241",     // Ad 3
+    "58166",     // Ad 4
+    "int-58242"  // Ad 5
   ];
+
+  // Your Telegram Group Invite Link
+  var TELEGRAM_GROUP_LINK = "https://t.me/+up_18EEy_0oyNjVl";
 
   var currentAdCount = 0;
   var maxAds = 5;
   var isUnlocked = false;
+  var isAdPlaying = false;
 
+  // Initialize Telegram WebApp
   var TG = window.Telegram && window.Telegram.WebApp;
   if (TG) {
     try {
       TG.ready();
       TG.expand();
-      TG.setHeaderColor && TG.setHeaderColor("#070002");
-      TG.setBackgroundColor && TG.setBackgroundColor("#070002");
-    } catch(e){}
+      if (TG.setHeaderColor) TG.setHeaderColor("#070002");
+      if (TG.setBackgroundColor) TG.setBackgroundColor("#070002");
+    } catch (e) {}
   }
 
-  function toast(msg) {
+  function showToast(msg) {
     var t = document.getElementById("toast");
     t.textContent = msg;
     t.classList.add("on");
-    setTimeout(function(){ t.classList.remove("on"); }, 2500);
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function() {
+      t.classList.remove("on");
+    }, 2600);
   }
 
   function updateUI() {
-    var btnText = document.getElementById("btnText");
-    var actionBtn = document.getElementById("actionBtn");
+    var watchAdBtn = document.getElementById("watchAdBtn");
+    var watchBtnIcon = document.getElementById("watchBtnIcon");
+    var watchBtnText = document.getElementById("watchBtnText");
+
+    var joinGroupBtn = document.getElementById("joinGroupBtn");
+    var joinBtnIcon = document.getElementById("joinBtnIcon");
+    var joinBtnText = document.getElementById("joinBtnText");
+
+    var progressCountText = document.getElementById("progressCountText");
+    var statusDot = document.getElementById("statusDot");
+    var badgeStatusText = document.getElementById("badgeStatusText");
     var footerNote = document.getElementById("footerNote");
 
+    // Update progress text & 5 step bars
+    progressCountText.textContent = currentAdCount + " / " + maxAds + " Completed";
+
+    for (var i = 1; i <= maxAds; i++) {
+      var bar = document.getElementById("step-" + i);
+      if (i <= currentAdCount) {
+        bar.classList.add("completed");
+        if (currentAdCount >= maxAds) {
+          bar.classList.add("all-done");
+        }
+      }
+    }
+
     if (currentAdCount < maxAds) {
-      btnText.textContent = "Watch Ads (" + currentAdCount + "/" + maxAds + ")";
+      watchBtnIcon.textContent = "▶";
+      watchBtnText.textContent = "Watch Ads (" + currentAdCount + "/" + maxAds + ")";
     } else {
+      // All 5 ads watched -> Unlock Telegram Group button
       isUnlocked = true;
-      actionBtn.innerHTML = "<span>✈️</span> <span>JOIN TELEGRAM COMMUNITY</span>";
-      actionBtn.classList.add("success");
-      footerNote.textContent = "Tap the button above to visit our Telegram community.";
+
+      watchAdBtn.disabled = true;
+      watchBtnIcon.textContent = "✔";
+      watchBtnText.textContent = "All 5 Ads Completed";
+
+      joinGroupBtn.classList.add("unlocked");
+      joinBtnIcon.textContent = "✈️";
+      joinBtnText.textContent = "Join Telegram Group Now";
+
+      statusDot.classList.add("unlocked");
+      badgeStatusText.textContent = "Group Link Unlocked";
+
+      footerNote.textContent = "Verification complete! Tap 'Join Telegram Group Now' above to enter.";
+
+      if (TG && TG.HapticFeedback) {
+        TG.HapticFeedback.notificationOccurred("success");
+      }
     }
   }
 
-  window.handleMainAction = function() {
+  function onAdCompleted() {
+    currentAdCount++;
+    isAdPlaying = false;
+    updateUI();
+
+    if (currentAdCount < maxAds) {
+      showToast("Ad " + currentAdCount + "/5 watched! " + (maxAds - currentAdCount) + " remaining.");
+    } else {
+      showToast("All 5 ads watched! Telegram Group unlocked!");
+    }
+  }
+
+  window.handleWatchAd = function() {
     if (isUnlocked) {
-      // എല്ലാ ആഡ്സും കണ്ടുകഴിഞ്ഞാൽ ടെലഗ്രാം ലിങ്കിലേക്ക് പോകും
-      var groupLink = "https://t.me/+up_18EEy_0oyNjVl"; // നിങ്ങളുടെ ടെലിഗ്രാം ലിങ്ക് ഇവിടെ നൽകുക
-      toast("ടേലഗ്രാം ഗ്രൂപ്പിലേക്ക് സ്വാഗതം!");
-      setTimeout(function(){
-        if (TG && TG.openTelegramLink) {
-          TG.openTelegramLink(groupLink);
-        } else {
-          window.open(groupLink, "_blank");
-        }
-      }, 800);
+      showToast("All 5 ads completed! Click 'Join Telegram Group Now'.");
       return;
     }
 
-    var currentBlockId = ADSGRAM_BLOCK_IDS[currentAdCount];
+    if (isAdPlaying) return;
 
+    var currentBlockId = ADSGRAM_BLOCK_IDS[currentAdCount];
+    var watchBtnText = document.getElementById("watchBtnText");
+    isAdPlaying = true;
+    watchBtnText.textContent = "Loading Ad " + (currentAdCount + 1) + "/5...";
+
+    // Check if Adsgram SDK is available
     if (!window.Adsgram) {
-      // ടെസ്റ്റിംഗിനായി ആഡ്സ്ഗ്രാം SDK ഇല്ലാത്തപ്പോൾ ഓട്ടോമാറ്റിക് കൗണ്ട് കൂടാൻ
-      currentAdCount++;
-      updateUI();
-      toast("Ad " + currentAdCount + " watched successfully!");
+      // Browser preview fallback
+      setTimeout(function() {
+        onAdCompleted();
+      }, 700);
       return;
     }
 
     try {
       var AdController = window.Adsgram.init({ blockId: currentBlockId });
-      AdController.show().then(function(result) {
-        if (result && result.done) {
-          currentAdCount++;
+      AdController.show()
+        .then(function(result) {
+          if (result && result.done) {
+            onAdCompleted();
+          } else {
+            isAdPlaying = false;
+            updateUI();
+            showToast("ആഡ് മുഴുവനായി കണ്ടാൽ മാത്രമേ അടുത്തതിലേക്ക് പോവുകയുള്ളൂ.");
+          }
+        })
+        .catch(function(err) {
+          isAdPlaying = false;
           updateUI();
-          toast("Ad " + currentAdCount + " വിജയകരമായി കണ്ടു തീർത്തു!");
-        } else {
-          toast("ആഡ് മുഴുവനായി കണ്ടാൽ മാത്രമേ അടുത്തതിലേക്ക് പോവുകയുള്ളൂ.");
-        }
-      }).catch(function(err) {
-        toast("ആഡ് ലോഡ് ചെയ്യുന്നതിൽ തടസ്സം നേരിട്ടു. വീണ്ടും ശ്രമിക്കുക.");
-      });
-    } catch(e) {
-      toast("ആഡ് സിസ്റ്റം എറർ.");
+          showToast("ആഡ് ലോഡ് ചെയ്യുന്നതിൽ തടസ്സം നേരിട്ടു. വീണ്ടും ശ്രമിക്കുക.");
+        });
+    } catch (e) {
+      isAdPlaying = false;
+      updateUI();
+      showToast("ആഡ് സിസ്റ്റം എറർ. വീണ്ടും ശ്രമിക്കുക.");
     }
   };
 
+  window.handleJoinGroup = function() {
+    if (!isUnlocked) {
+      var remaining = maxAds - currentAdCount;
+      showToast("Locked! Watch " + remaining + " more ad" + (remaining > 1 ? "s" : "") + " to unlock.");
+      if (TG && TG.HapticFeedback) {
+        TG.HapticFeedback.notificationOccurred("error");
+      }
+      return;
+    }
+
+    showToast("ടെലഗ്രാം ഗ്രൂപ്പിലേക്ക് സ്വാഗതം!");
+    setTimeout(function() {
+      if (TG && TG.openTelegramLink) {
+        TG.openTelegramLink(TELEGRAM_GROUP_LINK);
+      } else {
+        window.open(TELEGRAM_GROUP_LINK, "_blank");
+      }
+    }, 500);
+  };
+
+  // Initial UI render
   updateUI();
 })();
 </script>
