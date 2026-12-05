@@ -1,591 +1,531 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#070002">
-<title>VIRAL LEAKS HUB 😍💋</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
-<style>
-:root {
-  --bg-color: #070002;
-  --card-bg: rgba(26, 6, 10, 0.85);
-  --border-color: rgba(255, 42, 77, 0.25);
-  --accent-red: #ff2a4d;
-  --accent-dark: #9e001c;
-  --accent-glow: rgba(255, 42, 77, 0.45);
-  --success-green: #10b981;
-  --text-main: #ffffff;
-  --text-muted: #b8a9ac;
-  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>I4jx sensi </title>
 
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
+    <!-- Telegram WebApp SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-html, body {
-  min-height: 100%;
-  margin: 0;
-  font-family: var(--font);
-  background: var(--bg-color);
-  color: var(--text-main);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow-x: hidden;
-}
+    <!-- Adsgram SDK -->
+    <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 
-#app {
-  width: 100%;
-  max-width: 430px;
-  min-height: 100vh;
-  padding: 24px 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at top center, #26040d 0%, #070002 75%);
-}
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-.main-container {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  animation: fadeIn 0.5s ease-out;
-}
+    <!-- Canvas Confetti for Completion Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
-/* Top Welcome Badge */
-.welcome-badge {
-  background: rgba(255, 42, 77, 0.1);
-  border: 1px solid rgba(255, 42, 77, 0.35);
-  color: #ff99ab;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  padding: 6px 18px;
-  border-radius: 50px;
-  text-transform: uppercase;
-  box-shadow: 0 0 15px rgba(255, 42, 77, 0.15);
-}
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-/* Main Headings */
-.header-group {
-  text-align: center;
-  margin-bottom: 2px;
-}
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Rajdhani:wght@700;800&display=swap" rel="stylesheet">
 
-.hub-title {
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: 0.5px;
-  margin: 0 0 6px 0;
-  background: linear-gradient(180deg, #ffffff 35%, #ff99ab 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hub-subheading {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin: 0;
-  line-height: 1.4;
-}
-
-/* Center Thumbnail Frame */
-.thumbnail-wrapper {
-  position: relative;
-  width: 100%;
-  border-radius: 18px;
-  padding: 3px;
-  background: linear-gradient(135deg, #ff2a4d, #4a000e, #ff2a4d);
-  box-shadow: 0 12px 32px rgba(255, 42, 77, 0.25);
-  margin: 4px 0;
-}
-
-.thumbnail-inner {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 15px;
-  overflow: hidden;
-  background: #120205;
-}
-
-.thumbnail-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.thumbnail-badge {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  background: rgba(7, 0, 2, 0.8);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-red);
-  box-shadow: 0 0 8px var(--accent-red);
-}
-
-.status-dot.unlocked {
-  background: var(--success-green);
-  box-shadow: 0 0 8px var(--success-green);
-}
-
-/* Info & Instructions Card */
-.info-card {
-  width: 100%;
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  backdrop-filter: blur(16px);
-  border-radius: 16px;
-  padding: 16px 18px;
-  text-align: center;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-}
-
-.info-subheading {
-  margin: 0 0 6px 0;
-  font-size: 15px;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 0.3px;
-}
-
-.info-text {
-  margin: 0 0 14px 0;
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-
-/* 5-Step Progress Indicator */
-.progress-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #ff99ab;
-  margin-bottom: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.step-bars {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-  width: 100%;
-}
-
-.step-bar {
-  height: 6px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-}
-
-.step-bar.completed {
-  background: linear-gradient(90deg, #ff2a4d, #ff6b84);
-  box-shadow: 0 0 10px rgba(255, 42, 77, 0.6);
-}
-
-.step-bar.all-done {
-  background: linear-gradient(90deg, #059669, #10b981);
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
-}
-
-/* Action Buttons Container */
-.actions-wrapper {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 2px;
-}
-
-/* Watch Ads Button */
-.watch-btn {
-  width: 100%;
-  background: linear-gradient(135deg, #ff2a4d, #b30024);
-  border: 1px solid rgba(255, 153, 171, 0.45);
-  color: #fff;
-  font-weight: 800;
-  font-size: 15px;
-  padding: 15px 20px;
-  border-radius: 14px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-shadow: 0 8px 24px var(--accent-glow);
-  transition: transform 0.2s ease, opacity 0.2s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.watch-btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
-.watch-btn:disabled {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #8c7d80;
-  box-shadow: none;
-  cursor: not-allowed;
-}
-
-/* Join Telegram Button (Locked until 5 ads watched) */
-.join-btn {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #7d6e71;
-  font-weight: 800;
-  font-size: 15px;
-  padding: 15px 20px;
-  border-radius: 14px;
-  cursor: not-allowed;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.join-btn.unlocked {
-  background: linear-gradient(135deg, #059669, #10b981);
-  border: 1px solid rgba(167, 243, 208, 0.5);
-  color: #ffffff;
-  cursor: pointer;
-  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.45);
-  animation: pulseSuccess 2s infinite;
-}
-
-.join-btn.unlocked:active {
-  transform: scale(0.97);
-}
-
-.footer-note {
-  font-size: 12px;
-  color: #8f8083;
-  text-align: center;
-  line-height: 1.45;
-  margin-top: 2px;
-}
-
-/* Toast Notification */
-#toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: #1a0409;
-  border: 1px solid rgba(255, 42, 77, 0.6);
-  color: #fff;
-  padding: 11px 20px;
-  border-radius: 50px;
-  font-size: 13px;
-  font-weight: 600;
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.3s ease;
-  z-index: 999;
-  white-space: nowrap;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);
-}
-
-#toast.on {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pulseSuccess {
-  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
-  70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-}
-</style>
-</head>
-<body>
-
-<div id="app">
-  <div class="main-container">
-    <!-- Top Badge -->
-    <div class="welcome-badge">Official VIP Access</div>
-
-    <!-- Main Title & Subheading -->
-    <div class="header-group">
-      <h1 class="hub-title">VIRAL LEAKS HUB 😍💋</h1>
-      <p class="hub-subheading">Daily leak insta viral video 🔗 </p>
-    </div>
-
-    <!-- Center Thumbnail Image -->
-    <div class="thumbnail-wrapper">
-      <div class="thumbnail-inner">
-        <img 
-          src="https://i.ibb.co/43F8YVc/b5590eff-efb3-4ff7-b791-cd706aea9a6e.jpg" 
-          alt="Earning Hub Thumbnail" 
-          class="thumbnail-img"
-        >
-        <div class="thumbnail-badge">
-          <span class="status-dot" id="statusDot"></span>
-          <span id="badgeStatusText">Group Link Locked</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Subheading, Text & 5-Ad Progress Card -->
-    <div class="info-card">
-      <h2 class="info-subheading">Unlock Private Telegram Group</h2>
-      <p class="info-text">
-        Watch 5 short sponsor ads below to verify your access. Once all 5 ads are completed, the direct Telegram Group invite button will unlock automatically.
-      </p>
-
-      <div class="progress-header">
-        <span>Verification Progress</span>
-        <span id="progressCountText">0 / 5 Completed</span>
-      </div>
-      <div class="step-bars">
-        <div class="step-bar" id="step-1"></div>
-        <div class="step-bar" id="step-2"></div>
-        <div class="step-bar" id="step-3"></div>
-        <div class="step-bar" id="step-4"></div>
-        <div class="step-bar" id="step-5"></div>
-      </div>
-    </div>
-
-    <!-- Action Buttons -->
-    <div class="actions-wrapper">
-      <!-- Step 1: Watch 5 Ads Button -->
-      <button class="watch-btn" id="watchAdBtn" onclick="handleWatchAd()">
-        <span id="watchBtnIcon">▶</span>
-        <span id="watchBtnText">Watch Ads (0/5)</span>
-      </button>
-
-      <!-- Step 2: Join Telegram Group Button (Unlocks only after 5 ads) -->
-      <button class="join-btn" id="joinGroupBtn" onclick="handleJoinGroup()">
-        <span id="joinBtnIcon">🔒</span>
-        <span id="joinBtnText">Join Telegram Group</span>
-      </button>
-    </div>
-
-    <!-- Footer Note -->
-    <div class="footer-note" id="footerNote">
-      Watch 5 ads and you get Leak videos 🔗😍.
-    </div>
-  </div>
-</div>
-
-<div id="toast"></div>
-
-<script>
-(function() {
-  "use strict";
-
-  // 5 Adsgram Block IDs
-  var ADSGRAM_BLOCK_IDS = [
-    "int-58239", // Ad 1
-    "58240",     // Ad 2
-    "58241",     // Ad 3
-    "58166",     // Ad 4
-    "int-58242"  // Ad 5
-  ];
-
-  // Your Telegram Group Invite Link
-  var TELEGRAM_GROUP_LINK = "https://t.me/+up_18EEy_0oyNjVl";
-
-  var currentAdCount = 0;
-  var maxAds = 5;
-  var isUnlocked = false;
-  var isAdPlaying = false;
-
-  // Initialize Telegram WebApp
-  var TG = window.Telegram && window.Telegram.WebApp;
-  if (TG) {
-    try {
-      TG.ready();
-      TG.expand();
-      if (TG.setHeaderColor) TG.setHeaderColor("#070002");
-      if (TG.setBackgroundColor) TG.setBackgroundColor("#070002");
-    } catch (e) {}
-  }
-
-  function showToast(msg) {
-    var t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("on");
-    clearTimeout(t._timer);
-    t._timer = setTimeout(function() {
-      t.classList.remove("on");
-    }, 2600);
-  }
-
-  function updateUI() {
-    var watchAdBtn = document.getElementById("watchAdBtn");
-    var watchBtnIcon = document.getElementById("watchBtnIcon");
-    var watchBtnText = document.getElementById("watchBtnText");
-
-    var joinGroupBtn = document.getElementById("joinGroupBtn");
-    var joinBtnIcon = document.getElementById("joinBtnIcon");
-    var joinBtnText = document.getElementById("joinBtnText");
-
-    var progressCountText = document.getElementById("progressCountText");
-    var statusDot = document.getElementById("statusDot");
-    var badgeStatusText = document.getElementById("badgeStatusText");
-    var footerNote = document.getElementById("footerNote");
-
-    // Update progress text & 5 step bars
-    progressCountText.textContent = currentAdCount + " / " + maxAds + " Completed";
-
-    for (var i = 1; i <= maxAds; i++) {
-      var bar = document.getElementById("step-" + i);
-      if (i <= currentAdCount) {
-        bar.classList.add("completed");
-        if (currentAdCount >= maxAds) {
-          bar.classList.add("all-done");
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #160710; /* Rich Dark Pink Base */
+            color: #fce7f3; /* Soft Pink-White Text */
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
-      }
-    }
 
-    if (currentAdCount < maxAds) {
-      watchBtnIcon.textContent = "▶";
-      watchBtnText.textContent = "Watch Ads (" + currentAdCount + "/" + maxAds + ")";
-    } else {
-      // All 5 ads watched -> Unlock Telegram Group button
-      isUnlocked = true;
+        /* Glowing Neon Title */
+        .title-glow {
+            font-family: 'Rajdhani', 'Inter', sans-serif;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(236, 72, 153, 0.65), 0 0 40px rgba(219, 39, 119, 0.35), 0 0 60px rgba(190, 24, 93, 0.25);
+        }
 
-      watchAdBtn.disabled = true;
-      watchBtnIcon.textContent = "✔";
-      watchBtnText.textContent = "All 5 Ads Completed";
+        /* Glassmorphism Card Style */
+        .card-shadow {
+            background: linear-gradient(165deg, rgba(42, 11, 28, 0.88) 0%, rgba(24, 6, 17, 0.96) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(244, 114, 182, 0.28);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(219, 39, 119, 0.14);
+        }
 
-      joinGroupBtn.classList.add("unlocked");
-      joinBtnIcon.textContent = "✈️";
-      joinBtnText.textContent = "Join Telegram Group Now";
+        /* Animated Glowing Border for Image Box */
+        .logo-box {
+            box-shadow: 0 0 25px rgba(244, 114, 182, 0.32), 0 0 50px rgba(219, 39, 119, 0.18);
+            animation: floating-logo 4s ease-in-out infinite alternate;
+        }
 
-      statusDot.classList.add("unlocked");
-      badgeStatusText.textContent = "Group Link Unlocked";
+        @keyframes floating-logo {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-4px) scale(1.01); }
+            100% { transform: translateY(0px) scale(1); }
+        }
 
-      footerNote.textContent = "Verification complete! Tap 'Join Telegram Group Now' above to enter.";
+        /* Primary Dynamic Pink Button Gradient */
+        .btn-pink {
+            background: linear-gradient(180deg, #be185d 0%, #9d174d 100%);
+            border: 1px solid rgba(244, 114, 182, 0.45);
+            box-shadow: 0 4px 15px rgba(190, 24, 93, 0.42);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
 
-      if (TG && TG.HapticFeedback) {
-        TG.HapticFeedback.notificationOccurred("success");
-      }
-    }
-  }
+        .btn-pink:hover {
+            border-color: rgba(249, 168, 212, 0.75);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.52);
+        }
 
-  function onAdCompleted() {
-    currentAdCount++;
-    isAdPlaying = false;
-    updateUI();
+        .btn-pink:active {
+            transform: scale(0.97);
+            background: linear-gradient(180deg, #9d174d 0%, #831843 100%);
+        }
 
-    if (currentAdCount < maxAds) {
-      showToast("Ad " + currentAdCount + "/5 watched! " + (maxAds - currentAdCount) + " remaining.");
-    } else {
-      showToast("All 5 ads watched! Telegram Group unlocked!");
-    }
-  }
+        /* Ready to Download State Button */
+        .btn-ready {
+            background: linear-gradient(180deg, #ec4899 0%, #db2777 100%) !important;
+            border-color: rgba(251, 207, 232, 0.85) !important;
+            box-shadow: 0 0 25px rgba(244, 114, 182, 0.75);
+            animation: pulse-border 1.8s infinite;
+        }
 
-  window.handleWatchAd = function() {
-    if (isUnlocked) {
-      showToast("All 5 ads completed! Click 'Join Telegram Group Now'.");
-      return;
-    }
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 15px rgba(236, 72, 153, 0.55); transform: scale(1); }
+            50% { box-shadow: 0 0 30px rgba(244, 114, 182, 0.85); transform: scale(1.02); }
+        }
 
-    if (isAdPlaying) return;
+        /* Shimmer Loading Sweep */
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                60deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.16) 50%,
+                transparent 70%
+            );
+            transform: rotate(30deg);
+            animation: shimmer-effect 3s infinite;
+        }
 
-    var currentBlockId = ADSGRAM_BLOCK_IDS[currentAdCount];
-    var watchBtnText = document.getElementById("watchBtnText");
-    isAdPlaying = true;
-    watchBtnText.textContent = "Loading Ad " + (currentAdCount + 1) + "/5...";
+        @keyframes shimmer-effect {
+            0% { transform: translate(-100%, -100%) rotate(30deg); }
+            100% { transform: translate(100%, 100%) rotate(30deg); }
+        }
 
-    // Check if Adsgram SDK is available
-    if (!window.Adsgram) {
-      // Browser preview fallback
-      setTimeout(function() {
-        onAdCompleted();
-      }, 700);
-      return;
-    }
+        /* Progress Bar Animation */
+        .progress-bar-fill {
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
 
-    try {
-      var AdController = window.Adsgram.init({ blockId: currentBlockId });
-      AdController.show()
-        .then(function(result) {
-          if (result && result.done) {
-            onAdCompleted();
-          } else {
-            isAdPlaying = false;
+        /* Ambient Glow Spheres */
+        .glow-orb-1 {
+            background: radial-gradient(circle, rgba(219, 39, 119, 0.28) 0%, rgba(0, 0, 0, 0) 70%);
+            animation: pulse-orb 6s ease-in-out infinite alternate;
+        }
+
+        .glow-orb-2 {
+            background: radial-gradient(circle, rgba(157, 23, 77, 0.22) 0%, rgba(0, 0, 0, 0) 70%);
+            animation: pulse-orb 8s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes pulse-orb {
+            0% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between min-h-screen p-4 select-none relative">
+
+    <!-- Background Canvas for Particles -->
+    <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Animated Ambient Lighting Orbs -->
+    <div class="glow-orb-1 fixed -top-20 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full pointer-events-none z-0"></div>
+    <div class="glow-orb-2 fixed bottom-0 left-1/4 w-80 h-80 rounded-full pointer-events-none z-0"></div>
+
+    <!-- Main App Container -->
+    <div class="w-full max-w-md my-auto flex flex-col items-center z-10 py-4">
+
+        <!-- Top Header Banner -->
+        <div class="text-center mb-5 pt-2">
+            <h1 class="text-3xl sm:text-4xl font-black text-white title-glow tracking-wider uppercase mb-1">
+                FREE SENSI !
+            </h1>
+            <p class="text-[10px] sm:text-xs font-bold text-pink-200/80 tracking-[0.25em] uppercase">
+                PREMIUM REWARDS PORTAL
+            </p>
+        </div>
+
+        <!-- Glassmorphism Card Wrapper -->
+        <div class="w-full card-shadow rounded-3xl p-5 sm:p-6 flex flex-col items-center text-center relative overflow-hidden">
+
+            <!-- Dynamic Image Container -->
+            <div class="logo-box w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden mb-5 relative border border-pink-400/40 bg-black flex-shrink-0 flex items-center justify-center">
+                <img
+                    id="centerImage"
+                    src="https://yourimageshare.com/ib/vZo1CqRfKF"
+                    alt="Center Display Image"
+                    class="w-full h-full object-cover transition-opacity duration-300"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
+            </div>
+
+            <!-- Task Titles -->
+            <h2 class="text-lg sm:text-xl font-bold text-white mb-1 tracking-tight">
+                Complete task to get FREE SENSI!
+            </h2>
+            <p class="text-xs sm:text-sm text-pink-200/75 mb-4 max-w-xs font-normal">
+                Watch all 8 ads and complete verification to unlock.
+            </p>
+
+            <!-- Ad Completion Progress Indicator Bar -->
+            <div class="w-full bg-pink-950/60 border border-pink-500/25 rounded-full h-2.5 mb-5 overflow-hidden p-0.5">
+                <div id="progressBar" class="progress-bar-fill h-full bg-gradient-to-r from-pink-500 to-rose-400 rounded-full" style="width: 0%;"></div>
+            </div>
+
+            <!-- Interactive Buttons Grid -->
+            <div class="w-full space-y-3">
+
+                <!-- Action 1: Unlock / Watch Ad Button -->
+                <button id="unlockBtn" onclick="handleWatchAd()" class="w-full btn-pink shimmer py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base text-white flex items-center justify-center space-x-2.5 shadow-xl transition-all">
+                    <i id="unlockIcon" class="fa-solid fa-play text-xs text-pink-100"></i>
+                    <span id="unlockBtnText">Unlock Sensi (0/8)</span>
+                </button>
+
+                <!-- Action 2: Verify Task Button -->
+                <button id="verifyBtn" onclick="handleVerifyTask()" class="w-full btn-pink py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base text-white flex items-center justify-center space-x-2.5 shadow-lg opacity-85">
+                    <i id="verifyIcon" class="fa-solid fa-circle-check text-sm text-pink-200"></i>
+                    <span>Verify Task</span>
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Footer Notice -->
+        <p class="text-[10px] text-pink-200/45 mt-4 text-center font-medium">
+            Verified Secure Download
+        </p>
+
+    </div>
+
+    <!-- Notification Toast Popup -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md bg-[#2a0b1c] border border-pink-500/40 text-pink-100 text-xs sm:text-sm rounded-2xl py-3.5 px-4 shadow-2xl flex items-center space-x-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50">
+        <i id="toastIcon" class="fa-solid fa-circle-info text-pink-400 text-base flex-shrink-0"></i>
+        <span id="toastMessage" class="flex-grow font-semibold">Please complete watching all ads first.</span>
+    </div>
+
+    <!-- Download Modal Box -->
+    <div id="downloadModal" class="fixed inset-0 backdrop-blur-md bg-black/80 flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-[#260919] border border-pink-400/50 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl transform scale-90 transition-transform duration-300 relative overflow-hidden" id="modalContent">
+
+            <div class="w-16 h-16 bg-pink-500/20 border border-pink-400/35 rounded-2xl flex items-center justify-center mx-auto mb-4 text-pink-300 text-2xl shadow-inner">
+                <i class="fa-solid fa-file-circle-check"></i>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-white mb-1 tracking-wide">Verification Passed!</h3>
+            <p class="text-xs text-pink-200/75 mb-6 leading-relaxed">Your premium FREE SENSI package is now unlocked and ready to download.</p>
+
+            <a id="downloadLink" href="https://t.me/+gDf84_aU-phiNWY1" download target="_blank" onclick="closeModal()" class="w-full btn-ready py-3.5 px-4 rounded-xl font-bold text-sm text-white flex items-center justify-center space-x-2 block shadow-xl transition-all">
+                <i class="fa-solid fa-download"></i>
+                <span>Download FREE SENSI File</span>
+            </a>
+
+            <button onclick="closeModal()" class="mt-4 text-xs font-medium text-pink-300/75 hover:text-pink-100 transition-colors py-1">
+                Close Window
+            </button>
+        </div>
+    </div>
+
+    <!-- Logic Controller Script -->
+    <script>
+        // 8 Adsgram Block IDs (8 Ad Slots)
+        const ADSGRAM_BLOCK_IDS = [
+            "int-58239", // Ad 1
+            "int-63718",     // Ad 2
+            "int-63715", // Ad 3
+            "int-63716",     // Ad 4
+            "int-63722", // Ad 5
+            "int-63717",     // Ad 6
+            "63721",     // Ad 7
+            "63720"      // Ad 8
+        ];
+
+        const TOTAL_ADS_REQUIRED = ADSGRAM_BLOCK_IDS.length; // 8
+        const FILE_DOWNLOAD_URL = "https://t.me/+gDf84_aU-phiNWY1";
+
+        let currentAdStep = 0;
+        let isAdLoading = false;
+        let coolDownTimer = 0;
+        let coolDownInterval = null;
+
+        // Initialize App on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            initTelegramSDK();
+            initBackgroundParticles();
             updateUI();
-            showToast("ആഡ് മുഴുവനായി കണ്ടാൽ മാത്രമേ അടുത്തതിലേക്ക് പോവുകയുള്ളൂ.");
-          }
-        })
-        .catch(function(err) {
-          isAdPlaying = false;
-          updateUI();
-          showToast("ആഡ് ലോഡ് ചെയ്യുന്നതിൽ തടസ്സം നേരിട്ടു. വീണ്ടും ശ്രമിക്കുക.");
         });
-    } catch (e) {
-      isAdPlaying = false;
-      updateUI();
-      showToast("ആഡ് സിസ്റ്റം എറർ. വീണ്ടും ശ്രമിക്കുക.");
-    }
-  };
 
-  window.handleJoinGroup = function() {
-    if (!isUnlocked) {
-      var remaining = maxAds - currentAdCount;
-      showToast("Locked! Watch " + remaining + " more ad" + (remaining > 1 ? "s" : "") + " to unlock.");
-      if (TG && TG.HapticFeedback) {
-        TG.HapticFeedback.notificationOccurred("error");
-      }
-      return;
-    }
+        // 1. Initialize Telegram WebApp SDK
+        function initTelegramSDK() {
+            if (window.Telegram && window.Telegram.WebApp) {
+                const tg = window.Telegram.WebApp;
+                tg.ready();
+                tg.expand();
+                if (tg.setHeaderColor) tg.setHeaderColor('#160710');
+                if (tg.setBackgroundColor) tg.setBackgroundColor('#160710');
+            }
+        }
 
-    showToast("ടെലഗ്രാം ഗ്രൂപ്പിലേക്ക് സ്വാഗതം!");
-    setTimeout(function() {
-      if (TG && TG.openTelegramLink) {
-        TG.openTelegramLink(TELEGRAM_GROUP_LINK);
-      } else {
-        window.open(TELEGRAM_GROUP_LINK, "_blank");
-      }
-    }, 500);
-  };
+        // 2. Dynamic Adsgram Handler with Block Rotation
+        function handleWatchAd() {
+            if (isAdLoading || coolDownTimer > 0) return;
 
-  // Initial UI render
-  updateUI();
-})();
-</script>
+            if (currentAdStep >= TOTAL_ADS_REQUIRED) {
+                showToast("All ads completed! Click 'Verify Task' to download.", "success");
+                return;
+            }
+
+            const currentBlockId = ADSGRAM_BLOCK_IDS[currentAdStep];
+            isAdLoading = true;
+
+            // UI Feedback during request
+            const unlockBtnText = document.getElementById('unlockBtnText');
+            const unlockIcon = document.getElementById('unlockIcon');
+            unlockBtnText.innerText = "Loading Ad...";
+            unlockIcon.className = "fa-solid fa-spinner fa-spin text-xs text-pink-100";
+
+            if (window.Adsgram) {
+                try {
+                    const AdController = window.Adsgram.init({ blockId: currentBlockId });
+
+                    AdController.show().then((result) => {
+                        onAdSuccess();
+                    }).catch((error) => {
+                        console.warn("Adsgram execution failed/dismissed:", error);
+                        if (isLocalOrPreview()) {
+                            onAdSuccess("[Demo]");
+                        } else {
+                            showToast("Ad display interrupted. Please try again.", "error");
+                            resetAdBtnState();
+                        }
+                    });
+                } catch (err) {
+                    console.error("Adsgram init error:", err);
+                    if (isLocalOrPreview()) {
+                        onAdSuccess("[Demo]");
+                    } else {
+                        showToast("Failed to initialize ad network.", "error");
+                        resetAdBtnState();
+                    }
+                }
+            } else {
+                // Standalone environment fallback simulation
+                setTimeout(() => {
+                    onAdSuccess("[Demo]");
+                }, 800);
+            }
+        }
+
+        function onAdSuccess(tag = "") {
+            currentAdStep++;
+            isAdLoading = false;
+            updateUI();
+
+            if (currentAdStep === TOTAL_ADS_REQUIRED) {
+                triggerConfetti();
+                showToast(`All ${TOTAL_ADS_REQUIRED} ads completed! Click 'Verify Task' now.`, "success");
+            } else {
+                showToast(`${tag} Ad ${currentAdStep} of ${TOTAL_ADS_REQUIRED} completed!`, "success");
+                startCoolDown();
+            }
+        }
+
+        function startCoolDown() {
+            coolDownTimer = 7;
+            updateUI();
+
+            if (coolDownInterval) clearInterval(coolDownInterval);
+
+            coolDownInterval = setInterval(() => {
+                coolDownTimer--;
+                updateUI();
+                if (coolDownTimer <= 0) {
+                    clearInterval(coolDownInterval);
+                }
+            }, 1000);
+        }
+
+        function resetAdBtnState() {
+            isAdLoading = false;
+            updateUI();
+        }
+
+        // 3. Task Verification Logic
+        function handleVerifyTask() {
+            if (currentAdStep >= TOTAL_ADS_REQUIRED) {
+                openModal();
+            } else {
+                showToast(`Watch all ${TOTAL_ADS_REQUIRED} ads to unlock! (${currentAdStep}/${TOTAL_ADS_REQUIRED} completed)`, "error");
+            }
+        }
+
+        // 4. Update UI Components
+        function updateUI() {
+            const unlockBtnText = document.getElementById('unlockBtnText');
+            const unlockIcon = document.getElementById('unlockIcon');
+            const unlockBtn = document.getElementById('unlockBtn');
+            const verifyBtn = document.getElementById('verifyBtn');
+            const progressBar = document.getElementById('progressBar');
+
+            // Progress percentage based on 8 ads
+            const percentage = Math.min((currentAdStep / TOTAL_ADS_REQUIRED) * 100, 100);
+            progressBar.style.width = `${percentage}%`;
+
+            if (currentAdStep >= TOTAL_ADS_REQUIRED) {
+                unlockBtnText.innerText = `Completed (${TOTAL_ADS_REQUIRED}/${TOTAL_ADS_REQUIRED})`;
+                unlockIcon.className = "fa-solid fa-check text-xs text-pink-100";
+                unlockBtn.classList.remove('shimmer');
+                unlockBtn.classList.add('opacity-70');
+
+                // Highlight Verify Button
+                verifyBtn.classList.add('btn-ready');
+                verifyBtn.classList.remove('opacity-85');
+            } else if (coolDownTimer > 0) {
+                unlockBtnText.innerText = `Wait ${coolDownTimer}s for next ad`;
+                unlockIcon.className = "fa-solid fa-clock text-xs text-pink-100";
+                unlockBtn.classList.add('opacity-70');
+            } else {
+                unlockBtnText.innerText = `Unlock Sensi (${currentAdStep}/${TOTAL_ADS_REQUIRED})`;
+                unlockIcon.className = "fa-solid fa-play text-xs text-pink-100";
+                unlockBtn.classList.remove('opacity-70');
+            }
+        }
+
+        // Helper check for browser canvas preview environments
+        function isLocalOrPreview() {
+            return (
+                window.location.protocol === 'file:' ||
+                window.location.hostname === 'localhost' ||
+                window.location.hostname === '127.0.0.1' ||
+                !window.Adsgram
+            );
+        }
+
+        // 5. Toast Notification Dialog
+        let toastTimeout;
+        function showToast(message, type = "info") {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMessage.innerText = message;
+
+            if (type === "error") {
+                toastIcon.className = "fa-solid fa-circle-exclamation text-rose-400 text-base flex-shrink-0";
+            } else if (type === "success") {
+                toastIcon.className = "fa-solid fa-circle-check text-pink-300 text-base flex-shrink-0";
+            } else {
+                toastIcon.className = "fa-solid fa-circle-info text-pink-400 text-base flex-shrink-0";
+            }
+
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 3200);
+        }
+
+        // 6. Download Modal Handlers
+        function openModal() {
+            const modal = document.getElementById('downloadModal');
+            const modalContent = document.getElementById('modalContent');
+            const downloadLink = document.getElementById('downloadLink');
+
+            downloadLink.href = FILE_DOWNLOAD_URL;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-90');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('downloadModal');
+            const modalContent = document.getElementById('modalContent');
+
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-90');
+            modal.classList.add('opacity-0');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // 7. Confetti Effect
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 80,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#ec4899', '#f472b6', '#fbcfe8', '#ffffff']
+                });
+            }
+        }
+
+        // 8. Animated Background Canvas (Particles)
+        function initBackgroundParticles() {
+            const canvas = document.getElementById('bgCanvas');
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const particles = Array.from({ length: 30 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 1.5 + 0.5,
+                color: Math.random() > 0.5 ? 'rgba(236, 72, 153, ' : 'rgba(244, 114, 182, ',
+                alpha: Math.random() * 0.5 + 0.2,
+                vy: -Math.random() * 0.4 - 0.1
+            }));
+
+            function render() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.y += p.vy;
+                    if (p.y < 0) {
+                        p.y = canvas.height;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + p.alpha + ')';
+                    ctx.fill();
+                });
+                requestAnimationFrame(render);
+            }
+            render();
+        }
+    </script>
 </body>
 </html>
