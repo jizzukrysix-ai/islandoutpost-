@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>FREE X SENSI </title>
+    <title>FREE SENSI HUB</title>
 
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -14,7 +14,7 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Canvas Confetti for Completion Celebration -->
+    <!-- Canvas Confetti for Celebration -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <!-- Font Awesome Icons -->
@@ -28,76 +28,80 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #160710; /* Rich Dark Pink Base */
-            color: #fce7f3; /* Soft Pink-White Text */
+            background: #0f1115;
+            color: #f8fafc;
             touch-action: manipulation;
             -webkit-tap-highlight-color: transparent;
             min-height: 100vh;
             overflow-x: hidden;
         }
 
-        /* Glowing Neon Title */
         .title-glow {
             font-family: 'Rajdhani', 'Inter', sans-serif;
             letter-spacing: 2px;
-            text-shadow: 0 0 20px rgba(236, 72, 153, 0.65), 0 0 40px rgba(219, 39, 119, 0.35), 0 0 60px rgba(190, 24, 93, 0.25);
+            text-shadow: 0 2px 18px rgba(99, 102, 241, 0.25);
         }
 
-        /* Glassmorphism Card Style */
         .card-shadow {
-            background: linear-gradient(165deg, rgba(42, 11, 28, 0.88) 0%, rgba(24, 6, 17, 0.96) 100%);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(244, 114, 182, 0.28);
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(219, 39, 119, 0.14);
+            background: linear-gradient(170deg, rgba(30, 35, 48, 0.92) 0%, rgba(16, 19, 27, 0.98) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.20);
+            box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.85);
         }
 
-        /* Animated Glowing Border for Image Box */
         .logo-box {
-            box-shadow: 0 0 25px rgba(244, 114, 182, 0.32), 0 0 50px rgba(219, 39, 119, 0.18);
-            animation: floating-logo 4s ease-in-out infinite alternate;
+            box-shadow: 0 12px 28px -12px rgba(79, 70, 229, 0.35);
+            animation: floating-logo 4.5s ease-in-out infinite alternate;
         }
 
         @keyframes floating-logo {
             0% { transform: translateY(0px) scale(1); }
-            50% { transform: translateY(-4px) scale(1.01); }
-            100% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-3px) scale(1.01); }
         }
 
-        /* Primary Dynamic Pink Button Gradient */
-        .btn-pink {
-            background: linear-gradient(180deg, #be185d 0%, #9d174d 100%);
-            border: 1px solid rgba(244, 114, 182, 0.45);
-            box-shadow: 0 4px 15px rgba(190, 24, 93, 0.42);
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        .btn-indigo {
+            background: linear-gradient(180deg, #4f46e5 0%, #4338ca 100%);
+            border: 1px solid rgba(165, 180, 252, 0.35);
+            box-shadow: 0 6px 18px -6px rgba(79, 70, 229, 0.55);
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
         }
 
-        .btn-pink:hover {
-            border-color: rgba(249, 168, 212, 0.75);
-            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.52);
+        .btn-indigo:hover:not(:disabled) {
+            background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+            border-color: rgba(199, 210, 254, 0.6);
         }
 
-        .btn-pink:active {
-            transform: scale(0.97);
-            background: linear-gradient(180deg, #9d174d 0%, #831843 100%);
+        .btn-indigo:active:not(:disabled) {
+            transform: scale(0.98);
         }
 
-        /* Ready to Download State Button */
+        .btn-secondary-slate {
+            background: rgba(24, 28, 39, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-secondary-slate:hover {
+            border-color: rgba(165, 180, 252, 0.55);
+            background: rgba(30, 36, 51, 0.95);
+        }
+
         .btn-ready {
-            background: linear-gradient(180deg, #ec4899 0%, #db2777 100%) !important;
-            border-color: rgba(251, 207, 232, 0.85) !important;
-            box-shadow: 0 0 25px rgba(244, 114, 182, 0.75);
+            background: linear-gradient(180deg, #059669 0%, #047857 100%) !important;
+            color: #ffffff !important;
+            border-color: rgba(110, 231, 183, 0.75) !important;
+            box-shadow: 0 0 22px rgba(16, 185, 129, 0.45);
             animation: pulse-border 1.8s infinite;
         }
 
         @keyframes pulse-border {
-            0%, 100% { box-shadow: 0 0 15px rgba(236, 72, 153, 0.55); transform: scale(1); }
-            50% { box-shadow: 0 0 30px rgba(244, 114, 182, 0.85); transform: scale(1.02); }
+            0%, 100% { box-shadow: 0 0 12px rgba(16, 185, 129, 0.35); transform: scale(1); }
+            50% { box-shadow: 0 0 24px rgba(16, 185, 129, 0.65); transform: scale(1.015); }
         }
 
-        /* Shimmer Loading Sweep */
         .shimmer::after {
             content: '';
             position: absolute;
@@ -108,11 +112,11 @@
             background: linear-gradient(
                 60deg,
                 transparent 30%,
-                rgba(255, 255, 255, 0.16) 50%,
+                rgba(255, 255, 255, 0.15) 50%,
                 transparent 70%
             );
             transform: rotate(30deg);
-            animation: shimmer-effect 3s infinite;
+            animation: shimmer-effect 3.2s infinite;
         }
 
         @keyframes shimmer-effect {
@@ -120,194 +124,227 @@
             100% { transform: translate(100%, 100%) rotate(30deg); }
         }
 
-        /* Progress Bar Animation */
         .progress-bar-fill {
             transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.55);
         }
 
-        /* Ambient Glow Spheres */
         .glow-orb-1 {
-            background: radial-gradient(circle, rgba(219, 39, 119, 0.28) 0%, rgba(0, 0, 0, 0) 70%);
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.18) 0%, rgba(15, 17, 21, 0) 70%);
             animation: pulse-orb 6s ease-in-out infinite alternate;
         }
 
         .glow-orb-2 {
-            background: radial-gradient(circle, rgba(157, 23, 77, 0.22) 0%, rgba(0, 0, 0, 0) 70%);
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.10) 0%, rgba(15, 17, 21, 0) 70%);
             animation: pulse-orb 8s ease-in-out infinite alternate-reverse;
         }
 
         @keyframes pulse-orb {
-            0% { opacity: 0.5; transform: scale(0.9); }
-            100% { opacity: 1; transform: scale(1.15); }
+            0% { opacity: 0.55; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.1); }
         }
     </style>
 </head>
 <body class="flex flex-col items-center justify-between min-h-screen p-4 select-none relative">
 
-    <!-- Background Canvas for Particles -->
     <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
-
-    <!-- Animated Ambient Lighting Orbs -->
     <div class="glow-orb-1 fixed -top-20 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full pointer-events-none z-0"></div>
     <div class="glow-orb-2 fixed bottom-0 left-1/4 w-80 h-80 rounded-full pointer-events-none z-0"></div>
 
-    <!-- Main App Container -->
     <div class="w-full max-w-md my-auto flex flex-col items-center z-10 py-4">
 
-        <!-- Top Header Banner -->
+        <!-- Top Header -->
         <div class="text-center mb-5 pt-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 mb-2">
+                <i class="fa-solid fa-star text-[9px]"></i>
+                SENSI Portal
+            </span>
             <h1 class="text-3xl sm:text-4xl font-black text-white title-glow tracking-wider uppercase mb-1">
-                FREE SENSI !
+                FREE SENSI &amp; APPS
             </h1>
-            <p class="text-[10px] sm:text-xs font-bold text-pink-200/80 tracking-[0.25em] uppercase">
-                PREMIUM REWARDS PORTAL
+            <p class="text-[10px] sm:text-xs font-semibold text-slate-400 tracking-[0.22em] uppercase">
+                Premium Sensi Portal
             </p>
         </div>
 
-        <!-- Glassmorphism Card Wrapper -->
+        <!-- Main Card -->
         <div class="w-full card-shadow rounded-3xl p-5 sm:p-6 flex flex-col items-center text-center relative overflow-hidden">
 
-            <!-- Dynamic Image Container -->
-            <div class="logo-box w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden mb-5 relative border border-pink-400/40 bg-black flex-shrink-0 flex items-center justify-center">
+            <!-- Center Image -->
+            <div class="logo-box w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden mb-5 relative border border-slate-500/30 bg-[#141824] flex-shrink-0 flex items-center justify-center">
                 <img
                     id="centerImage"
-                    src="https://i.ibb.co/xqrfNmVx/IMG-20261018-025848-380.jpg"
+                    src="https://i.ibb.co/gbqrPLwG/Gemini-Generated-Image-2da3f25792c73d01.png"
                     alt="Center Display Image"
                     class="w-full h-full object-cover transition-opacity duration-300"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0f1115]/60 via-transparent to-transparent pointer-events-none"></div>
             </div>
 
-            <!-- Task Titles -->
             <h2 class="text-lg sm:text-xl font-bold text-white mb-1 tracking-tight">
-                Complete task to get FREE SENSI!
+                Complete task to unlock Sensi!
             </h2>
-            <p class="text-xs sm:text-sm text-pink-200/75 mb-4 max-w-xs font-normal">
-                Watch all 8 ads and complete verification to unlock.
+            <p class="text-xs sm:text-sm text-slate-400 mb-4 max-w-xs font-normal">
+                Watch all 8 ads, verify your task, and open the unlocked sensi slots.
             </p>
 
-            <!-- Ad Completion Progress Indicator Bar -->
-            <div class="w-full bg-pink-950/60 border border-pink-500/25 rounded-full h-2.5 mb-5 overflow-hidden p-0.5">
-                <div id="progressBar" class="progress-bar-fill h-full bg-gradient-to-r from-pink-500 to-rose-400 rounded-full" style="width: 0%;"></div>
+            <!-- 8-Ad Progress Bar -->
+            <div class="w-full bg-slate-800/80 border border-slate-700/80 rounded-full h-2.5 mb-5 overflow-hidden p-0.5">
+                <div id="progressBar" class="progress-bar-fill h-full bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full" style="width: 0%;"></div>
             </div>
 
-            <!-- Interactive Buttons Grid -->
+            <!-- Action Buttons -->
             <div class="w-full space-y-3">
 
-                <!-- Action 1: Unlock / Watch Ad Button -->
-                <button id="unlockBtn" onclick="handleWatchAd()" class="w-full btn-pink shimmer py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base text-white flex items-center justify-center space-x-2.5 shadow-xl transition-all">
-                    <i id="unlockIcon" class="fa-solid fa-play text-xs text-pink-100"></i>
-                    <span id="unlockBtnText">Unlock Sensi (0/8)</span>
+                <!-- 1. Watch 8 Ads Button -->
+                <button id="unlockBtn" onclick="handleWatchAd()" class="w-full btn-indigo shimmer py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base text-white flex items-center justify-center space-x-2.5 shadow-xl transition-all">
+                    <i id="unlockIcon" class="fa-solid fa-play text-xs text-white"></i>
+                    <span id="unlockBtnText">Watch Ad (0/8)</span>
                 </button>
 
-                <!-- Action 2: Verify Task Button -->
-                <button id="verifyBtn" onclick="handleVerifyTask()" class="w-full btn-pink py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base text-white flex items-center justify-center space-x-2.5 shadow-lg opacity-85">
-                    <i id="verifyIcon" class="fa-solid fa-circle-check text-sm text-pink-200"></i>
-                    <span>Verify Task</span>
+                <!-- 2. Verify Task Button -->
+                <button id="verifyBtn" onclick="handleVerifyTask()" class="w-full btn-secondary-slate py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base text-slate-100 flex items-center justify-center space-x-2.5 shadow-lg opacity-90">
+                    <i id="verifyIcon" class="fa-solid fa-circle-check text-sm text-indigo-300"></i>
+                    <span id="verifyBtnText">Verify Task (0/8)</span>
                 </button>
 
             </div>
-
         </div>
 
-        <!-- Footer Notice -->
-        <p class="text-[10px] text-pink-200/45 mt-4 text-center font-medium">
-            Verified Secure Download
+        <p class="text-[10px] text-slate-500 mt-4 text-center font-medium">
+            8 WATCH AFTER TAP VERIFY TASK THEN U GET FREE SENSI LINKS.
         </p>
 
     </div>
 
-    <!-- Notification Toast Popup -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md bg-[#2a0b1c] border border-pink-500/40 text-pink-100 text-xs sm:text-sm rounded-2xl py-3.5 px-4 shadow-2xl flex items-center space-x-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50">
-        <i id="toastIcon" class="fa-solid fa-circle-info text-pink-400 text-base flex-shrink-0"></i>
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md bg-[#161a24] border border-indigo-400/35 text-slate-100 text-xs sm:text-sm rounded-2xl py-3.5 px-4 shadow-2xl flex items-center space-x-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50">
+        <i id="toastIcon" class="fa-solid fa-circle-info text-indigo-300 text-base flex-shrink-0"></i>
         <span id="toastMessage" class="flex-grow font-semibold">Please complete watching all ads first.</span>
     </div>
 
-    <!-- Download Modal Box -->
+    <!-- Unlocked Sensi Slots Modal (Slot-by-Slot) -->
     <div id="downloadModal" class="fixed inset-0 backdrop-blur-md bg-black/80 flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
-        <div class="bg-[#260919] border border-pink-400/50 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl transform scale-90 transition-transform duration-300 relative overflow-hidden" id="modalContent">
+        <div class="bg-[#141822] border border-slate-600/40 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl transform scale-90 transition-transform duration-300 relative overflow-hidden" id="modalContent">
 
-            <div class="w-16 h-16 bg-pink-500/20 border border-pink-400/35 rounded-2xl flex items-center justify-center mx-auto mb-4 text-pink-300 text-2xl shadow-inner">
-                <i class="fa-solid fa-file-circle-check"></i>
+            <div class="w-14 h-14 bg-emerald-500/15 border border-emerald-400/35 rounded-2xl flex items-center justify-center mx-auto mb-3 text-emerald-300 text-xl shadow-inner">
+                <i class="fa-solid fa-circle-check"></i>
             </div>
 
-            <h3 class="text-xl font-extrabold text-white mb-1 tracking-wide">Verification Passed!</h3>
-            <p class="text-xs text-pink-200/75 mb-6 leading-relaxed">Your premium FREE SENSI package is now unlocked and ready to download.</p>
+            <h3 class="text-xl font-extrabold text-white mb-1 tracking-wide">Task Verified!</h3>
+            <p class="text-xs text-slate-400 mb-4 leading-relaxed">Select any unlocked sensi slot below.</p>
 
-            <a id="downloadLink" href="https://t.me/+3lMfToWsRqQyOTdl" download target="_blank" onclick="closeModal()" class="w-full btn-ready py-3.5 px-4 rounded-xl font-bold text-sm text-white flex items-center justify-center space-x-2 block shadow-xl transition-all">
-                <i class="fa-solid fa-download"></i>
-                <span>Download FREE SENSI File</span>
-            </a>
+            <!-- 2 Sensi Slots Container -->
+            <div id="slotsContainer" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 text-left"></div>
 
-            <button onclick="closeModal()" class="mt-4 text-xs font-medium text-pink-300/75 hover:text-pink-100 transition-colors py-1">
+            <button onclick="closeModal()" class="mt-5 text-xs font-medium text-slate-400 hover:text-white transition-colors py-1">
                 Close Window
             </button>
         </div>
     </div>
 
-    <!-- Logic Controller Script -->
     <script>
-        // 8 Adsgram Block IDs (8 Ad Slots)
+        // 8 Adsgram Block IDs (ആദ്യം 8 ആഡ്സ് തുടർച്ചയായി കാണാൻ)
         const ADSGRAM_BLOCK_IDS = [
             "int-58239", // Ad 1
-            "int-63718",     // Ad 2
+            "int-63718", // Ad 2
             "int-63715", // Ad 3
-            "int-63716",     // Ad 4
+            "int-63716", // Ad 4
             "int-63722", // Ad 5
-            "int-63717",     // Ad 6
+            "int-63717", // Ad 6
             "63721",     // Ad 7
             "63720"      // Ad 8
         ];
 
+        // Verified ആയ ശേഷം കാണിക്കുന്ന 2 Sensi Slots
+        const SLOT_FILES = [
+            {
+                slot: 1,
+                title: "SLOT 1 • BEST SENSI",
+                subtitle: "EXPERT X SENSI • 20MB",
+                thumbnail: "https://i.ibb.co/0jJbMTYT/08fb684572ce788e621cc8470952778f.jpg",
+                url: "https://drive.google.com/drive/folders/1Vz2Ds-SECMkiMvqVnIc9JsEZjGME0Bww"
+            },
+            {
+                slot: 2,
+                title: "SLOT 2 • DJ  SENSI",
+                subtitle: "JIVAN SENSJ • 260 MB",
+                thumbnail: "https://i.ibb.co/XrYWJnPg/f33c650cca081ab3efca65b522dbb04e.jpg",
+                url: "https://drive.google.com/drive/u/0/mobile/folders/1A1J5U45s-ts3DKmxG8nD7Zdn1LwvJZ8k/1i78_XCtTqqopxdPVzONrGPvr_QI3v0Qc?sort=13&direction=a"
+            }
+        ];
+
         const TOTAL_ADS_REQUIRED = ADSGRAM_BLOCK_IDS.length; // 8
-        const FILE_DOWNLOAD_URL = "https://t.me/+WSFMpfi_bi85NWE1";
 
         let currentAdStep = 0;
         let isAdLoading = false;
         let coolDownTimer = 0;
         let coolDownInterval = null;
 
-        // Initialize App on Load
         window.addEventListener('DOMContentLoaded', () => {
             initTelegramSDK();
             initBackgroundParticles();
+            renderSlots();
             updateUI();
         });
 
-        // 1. Initialize Telegram WebApp SDK
         function initTelegramSDK() {
             if (window.Telegram && window.Telegram.WebApp) {
                 const tg = window.Telegram.WebApp;
                 tg.ready();
                 tg.expand();
-                if (tg.setHeaderColor) tg.setHeaderColor('#160710');
-                if (tg.setBackgroundColor) tg.setBackgroundColor('#160710');
+                if (tg.setHeaderColor) tg.setHeaderColor('#0f1115');
+                if (tg.setBackgroundColor) tg.setBackgroundColor('#0f1115');
             }
         }
 
-        // 2. Dynamic Adsgram Handler with Block Rotation
+        function renderSlots() {
+            const container = document.getElementById('slotsContainer');
+            if (!container) return;
+
+            container.innerHTML = SLOT_FILES.map((item, idx) => {
+                const isPrimary = idx === 0;
+                return `
+                    <a
+                        href="${item.url}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onclick="closeModal()"
+                        class="w-full ${isPrimary ? 'btn-ready' : 'btn-secondary-slate'} p-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-between transition-all"
+                    >
+                        <span class="flex items-center space-x-3 min-w-0">
+                            <img src="${item.thumbnail}" alt="${item.title}" class="w-11 h-11 rounded-xl object-cover border border-white/20 flex-shrink-0">
+                            <span class="min-w-0">
+                                <span class="block truncate text-white">${item.title}</span>
+                                <span class="block truncate text-[10px] opacity-85">${item.subtitle}</span>
+                            </span>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square flex-shrink-0 ml-2"></i>
+                    </a>
+                `;
+            }).join('');
+        }
+
         function handleWatchAd() {
             if (isAdLoading || coolDownTimer > 0) return;
 
             if (currentAdStep >= TOTAL_ADS_REQUIRED) {
-                showToast("All ads completed! Click 'Verify Task' to download.", "success");
+                showToast(`All ${TOTAL_ADS_REQUIRED} ads completed! Click 'Verify Task' to open slots.`, "success");
                 return;
             }
 
             const currentBlockId = ADSGRAM_BLOCK_IDS[currentAdStep];
             isAdLoading = true;
 
-            // UI Feedback during request
             const unlockBtnText = document.getElementById('unlockBtnText');
             const unlockIcon = document.getElementById('unlockIcon');
-            unlockBtnText.innerText = "Loading Ad...";
-            unlockIcon.className = "fa-solid fa-spinner fa-spin text-xs text-pink-100";
+            unlockBtnText.innerText = `Loading Ad ${currentAdStep + 1}...`;
+            unlockIcon.className = "fa-solid fa-spinner fa-spin text-xs text-white";
 
             if (window.Adsgram) {
                 try {
                     const AdController = window.Adsgram.init({ blockId: currentBlockId });
-
-                    AdController.show().then((result) => {
+                    AdController.show().then(() => {
                         onAdSuccess();
                     }).catch((error) => {
                         console.warn("Adsgram execution failed/dismissed:", error);
@@ -328,7 +365,6 @@
                     }
                 }
             } else {
-                // Standalone environment fallback simulation
                 setTimeout(() => {
                     onAdSuccess("[Demo]");
                 }, 800);
@@ -340,21 +376,26 @@
             isAdLoading = false;
             updateUI();
 
-            if (currentAdStep === TOTAL_ADS_REQUIRED) {
+            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+                window.Telegram.WebApp.HapticFeedback.impactOccurred('medium');
+            }
+
+            if (currentAdStep >= TOTAL_ADS_REQUIRED) {
+                if (coolDownInterval) clearInterval(coolDownInterval);
+                coolDownTimer = 0;
                 triggerConfetti();
-                showToast(`All ${TOTAL_ADS_REQUIRED} ads completed! Click 'Verify Task' now.`, "success");
+                showToast(`All ${TOTAL_ADS_REQUIRED} ads completed! Click 'Verify Task' to unlock slots.`, "success");
             } else {
-                showToast(`${tag} Ad ${currentAdStep} of ${TOTAL_ADS_REQUIRED} completed!`, "success");
+                showToast(`${tag ? tag + " " : ""}Ad ${currentAdStep} of ${TOTAL_ADS_REQUIRED} completed!`, "success");
                 startCoolDown();
             }
         }
 
         function startCoolDown() {
-            coolDownTimer = 7;
+            coolDownTimer = 5;
             updateUI();
 
             if (coolDownInterval) clearInterval(coolDownInterval);
-
             coolDownInterval = setInterval(() => {
                 coolDownTimer--;
                 updateUI();
@@ -369,48 +410,54 @@
             updateUI();
         }
 
-        // 3. Task Verification Logic
         function handleVerifyTask() {
             if (currentAdStep >= TOTAL_ADS_REQUIRED) {
+                if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+                    window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
+                }
                 openModal();
             } else {
-                showToast(`Watch all ${TOTAL_ADS_REQUIRED} ads to unlock! (${currentAdStep}/${TOTAL_ADS_REQUIRED} completed)`, "error");
+                const remaining = TOTAL_ADS_REQUIRED - currentAdStep;
+                showToast(`Watch ${remaining} more ad${remaining > 1 ? 's' : ''} to verify!`, "error");
             }
         }
 
-        // 4. Update UI Components
         function updateUI() {
             const unlockBtnText = document.getElementById('unlockBtnText');
             const unlockIcon = document.getElementById('unlockIcon');
             const unlockBtn = document.getElementById('unlockBtn');
             const verifyBtn = document.getElementById('verifyBtn');
+            const verifyBtnText = document.getElementById('verifyBtnText');
             const progressBar = document.getElementById('progressBar');
 
-            // Progress percentage based on 8 ads
             const percentage = Math.min((currentAdStep / TOTAL_ADS_REQUIRED) * 100, 100);
             progressBar.style.width = `${percentage}%`;
 
             if (currentAdStep >= TOTAL_ADS_REQUIRED) {
                 unlockBtnText.innerText = `Completed (${TOTAL_ADS_REQUIRED}/${TOTAL_ADS_REQUIRED})`;
-                unlockIcon.className = "fa-solid fa-check text-xs text-pink-100";
+                unlockIcon.className = "fa-solid fa-check text-xs text-white";
                 unlockBtn.classList.remove('shimmer');
                 unlockBtn.classList.add('opacity-70');
+                unlockBtn.disabled = true;
 
-                // Highlight Verify Button
                 verifyBtn.classList.add('btn-ready');
-                verifyBtn.classList.remove('opacity-85');
+                verifyBtn.classList.remove('btn-secondary-slate', 'opacity-90');
+                verifyBtnText.innerText = "Verify Task & Open Slots";
             } else if (coolDownTimer > 0) {
                 unlockBtnText.innerText = `Wait ${coolDownTimer}s for next ad`;
-                unlockIcon.className = "fa-solid fa-clock text-xs text-pink-100";
+                unlockIcon.className = "fa-solid fa-clock text-xs text-white";
                 unlockBtn.classList.add('opacity-70');
+                unlockBtn.disabled = true;
+                verifyBtnText.innerText = `Verify Task (${currentAdStep}/${TOTAL_ADS_REQUIRED})`;
             } else {
-                unlockBtnText.innerText = `Unlock Sensi (${currentAdStep}/${TOTAL_ADS_REQUIRED})`;
-                unlockIcon.className = "fa-solid fa-play text-xs text-pink-100";
+                unlockBtnText.innerText = `Watch Ad (${currentAdStep}/${TOTAL_ADS_REQUIRED})`;
+                unlockIcon.className = "fa-solid fa-play text-xs text-white";
                 unlockBtn.classList.remove('opacity-70');
+                unlockBtn.disabled = false;
+                verifyBtnText.innerText = `Verify Task (${currentAdStep}/${TOTAL_ADS_REQUIRED})`;
             }
         }
 
-        // Helper check for browser canvas preview environments
         function isLocalOrPreview() {
             return (
                 window.location.protocol === 'file:' ||
@@ -420,7 +467,6 @@
             );
         }
 
-        // 5. Toast Notification Dialog
         let toastTimeout;
         function showToast(message, type = "info") {
             const toast = document.getElementById('toast');
@@ -432,9 +478,9 @@
             if (type === "error") {
                 toastIcon.className = "fa-solid fa-circle-exclamation text-rose-400 text-base flex-shrink-0";
             } else if (type === "success") {
-                toastIcon.className = "fa-solid fa-circle-check text-pink-300 text-base flex-shrink-0";
+                toastIcon.className = "fa-solid fa-circle-check text-emerald-400 text-base flex-shrink-0";
             } else {
-                toastIcon.className = "fa-solid fa-circle-info text-pink-400 text-base flex-shrink-0";
+                toastIcon.className = "fa-solid fa-circle-info text-indigo-300 text-base flex-shrink-0";
             }
 
             toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
@@ -447,15 +493,13 @@
             }, 3200);
         }
 
-        // 6. Download Modal Handlers
         function openModal() {
             const modal = document.getElementById('downloadModal');
             const modalContent = document.getElementById('modalContent');
-            const downloadLink = document.getElementById('downloadLink');
 
-            downloadLink.href = FILE_DOWNLOAD_URL;
-
+            renderSlots();
             modal.classList.remove('hidden');
+
             setTimeout(() => {
                 modal.classList.remove('opacity-0');
                 modalContent.classList.remove('scale-90');
@@ -476,21 +520,20 @@
             }, 300);
         }
 
-        // 7. Confetti Effect
         function triggerConfetti() {
             if (typeof confetti === 'function') {
                 confetti({
                     particleCount: 80,
                     spread: 70,
                     origin: { y: 0.6 },
-                    colors: ['#ec4899', '#f472b6', '#fbcfe8', '#ffffff']
+                    colors: ['#818cf8', '#6366f1', '#38bdf8', '#10b981']
                 });
             }
         }
 
-        // 8. Animated Background Canvas (Particles)
         function initBackgroundParticles() {
             const canvas = document.getElementById('bgCanvas');
+            if (!canvas) return;
             const ctx = canvas.getContext('2d');
 
             function resize() {
@@ -504,8 +547,8 @@
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
                 radius: Math.random() * 1.5 + 0.5,
-                color: Math.random() > 0.5 ? 'rgba(236, 72, 153, ' : 'rgba(244, 114, 182, ',
-                alpha: Math.random() * 0.5 + 0.2,
+                color: Math.random() > 0.5 ? 'rgba(129, 140, 248, ' : 'rgba(148, 163, 184, ',
+                alpha: Math.random() * 0.45 + 0.15,
                 vy: -Math.random() * 0.4 - 0.1
             }));
 
