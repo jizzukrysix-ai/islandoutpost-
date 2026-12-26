@@ -50,14 +50,8 @@
             box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.85);
         }
 
-        .logo-box {
-            box-shadow: 0 12px 28px -12px rgba(79, 70, 229, 0.35);
-            animation: floating-logo 4.5s ease-in-out infinite alternate;
-        }
-
-        @keyframes floating-logo {
-            0% { transform: translateY(0px) scale(1); }
-            100% { transform: translateY(-3px) scale(1.01); }
+        .video-box {
+            box-shadow: 0 12px 28px -12px rgba(79, 70, 229, 0.45);
         }
 
         .btn-indigo {
@@ -151,10 +145,10 @@
     <div class="glow-orb-1 fixed -top-20 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full pointer-events-none z-0"></div>
     <div class="glow-orb-2 fixed bottom-0 left-1/4 w-80 h-80 rounded-full pointer-events-none z-0"></div>
 
-    <div class="w-full max-w-md my-auto flex flex-col items-center z-10 py-4">
+    <div class="w-full max-w-md my-auto flex flex-col items-center z-10 py-3">
 
         <!-- Top Header -->
-        <div class="text-center mb-5 pt-2">
+        <div class="text-center mb-4 pt-1">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 mb-2">
                 <i class="fa-solid fa-star text-[9px]"></i>
                 SENSI Portal
@@ -170,15 +164,24 @@
         <!-- Main Card -->
         <div class="w-full card-shadow rounded-3xl p-5 sm:p-6 flex flex-col items-center text-center relative overflow-hidden">
 
-            <!-- Center Image -->
-            <div class="logo-box w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden mb-5 relative border border-slate-500/30 bg-[#141824] flex-shrink-0 flex items-center justify-center">
-                <img
-                    id="centerImage"
-                    src="https://i.ibb.co/gbqrPLwG/Gemini-Generated-Image-2da3f25792c73d01.png"
-                    alt="Center Display Image"
-                    class="w-full h-full object-cover transition-opacity duration-300"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0f1115]/60 via-transparent to-transparent pointer-events-none"></div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.16em] uppercase bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 mb-3">
+                <i class="fa-solid fa-circle-play text-[10px]"></i>
+                Setup Video • How to Unlock
+            </span>
+
+            <!-- Center Setup Video (Replaced Center Image) -->
+            <div class="video-box w-full max-w-[270px] sm:max-w-[290px] aspect-[9/16] rounded-2xl overflow-hidden mb-5 relative border border-indigo-400/30 bg-black flex-shrink-0">
+                <video
+                    id="setupVideo"
+                    controls
+                    playsinline
+                    webkit-playsinline
+                    preload="metadata"
+                    class="w-full h-full object-contain bg-black"
+                >
+                    <source src="https://www.image2url.com/r2/default/videos/1798325488683-ea75f8eb-c1b6-4f20-b4dc-6d78a910e4c6.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
             </div>
 
             <h2 class="text-lg sm:text-xl font-bold text-white mb-1 tracking-tight">
@@ -214,32 +217,6 @@
         <p class="text-[10px] text-slate-500 mt-4 text-center font-medium">
             8 WATCH AFTER TAP VERIFY TASK THEN U GET FREE SENSI LINKS.
         </p>
-
-        <!-- Setup Video Section -->
-        <div class="w-full card-shadow rounded-3xl p-5 sm:p-6 mt-5 flex flex-col items-center text-center relative overflow-hidden">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.18em] uppercase bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 mb-2">
-                <i class="fa-solid fa-circle-play text-[10px]"></i>
-                Setup Video
-            </span>
-            <h3 class="text-base sm:text-lg font-bold text-white mb-1 tracking-tight">
-                How to Unlock Free Sensi
-            </h3>
-            <p class="text-xs text-slate-400 mb-4 max-w-xs">
-                Watch this quick setup guide before starting your task.
-            </p>
-            <div class="w-full max-w-[300px] aspect-[9/16] rounded-2xl overflow-hidden border border-slate-500/30 bg-[#0b0e14] shadow-xl">
-                <video
-                    controls
-                    playsinline
-                    webkit-playsinline
-                    preload="metadata"
-                    class="w-full h-full object-contain bg-black"
-                >
-                    <source src="setup-video.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-        </div>
 
     </div>
 
