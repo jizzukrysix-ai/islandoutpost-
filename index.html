@@ -169,7 +169,7 @@
                 Setup Video • How to Unlock
             </span>
 
-            <!-- Center Setup Video (Replaced Center Image) -->
+            <!-- Center Setup Video -->
             <div class="video-box w-full max-w-[270px] sm:max-w-[290px] aspect-[9/16] rounded-2xl overflow-hidden mb-5 relative border border-indigo-400/30 bg-black flex-shrink-0">
                 <video
                     id="setupVideo"
@@ -188,10 +188,10 @@
                 Complete task to unlock Sensi!
             </h2>
             <p class="text-xs sm:text-sm text-slate-400 mb-4 max-w-xs font-normal">
-                Watch all 8 ads, verify your task, and open the unlocked sensi slots.
+                Watch all 5 ads, verify your task, and open the unlocked sensi slots.
             </p>
 
-            <!-- 8-Ad Progress Bar -->
+            <!-- 5-Ad Progress Bar -->
             <div class="w-full bg-slate-800/80 border border-slate-700/80 rounded-full h-2.5 mb-5 overflow-hidden p-0.5">
                 <div id="progressBar" class="progress-bar-fill h-full bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full" style="width: 0%;"></div>
             </div>
@@ -199,23 +199,23 @@
             <!-- Action Buttons -->
             <div class="w-full space-y-3">
 
-                <!-- 1. Watch 8 Ads Button -->
+                <!-- 1. Watch 5 Ads Button -->
                 <button id="unlockBtn" onclick="handleWatchAd()" class="w-full btn-indigo shimmer py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base text-white flex items-center justify-center space-x-2.5 shadow-xl transition-all">
                     <i id="unlockIcon" class="fa-solid fa-play text-xs text-white"></i>
-                    <span id="unlockBtnText">Watch Ad (0/8)</span>
+                    <span id="unlockBtnText">Watch Ad (0/5)</span>
                 </button>
 
                 <!-- 2. Verify Task Button -->
                 <button id="verifyBtn" onclick="handleVerifyTask()" class="w-full btn-secondary-slate py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base text-slate-100 flex items-center justify-center space-x-2.5 shadow-lg opacity-90">
                     <i id="verifyIcon" class="fa-solid fa-circle-check text-sm text-indigo-300"></i>
-                    <span id="verifyBtnText">Verify Task (0/8)</span>
+                    <span id="verifyBtnText">Verify Task (0/5)</span>
                 </button>
 
             </div>
         </div>
 
         <p class="text-[10px] text-slate-500 mt-4 text-center font-medium">
-            8 WATCH AFTER TAP VERIFY TASK THEN U GET FREE SENSI LINKS.
+            5 WATCH AFTER TAP VERIFY TASK THEN U GET FREE SENSI LINKS.
         </p>
 
     </div>
@@ -247,16 +247,13 @@
     </div>
 
     <script>
-        // 8 Adsgram Block IDs (ആദ്യം 8 ആഡ്സ് തുടർച്ചയായി കാണാൻ)
+        // 5 Active Adsgram Block IDs (Highest CPM first; AD 1, AD 5, AD 8 removed/paused)
         const ADSGRAM_BLOCK_IDS = [
-            "int-58239", // Ad 1
-            "int-63718", // Ad 2
-            "int-63715", // Ad 3
-            "int-63716", // Ad 4
-            "int-63722", // Ad 5
-            "int-63717", // Ad 6
-            "63721",     // Ad 7
-            "63720"      // Ad 8
+            "int-63718", // AD 2 (Top earner: CPM 2.70)
+            "int-63717", // AD 6 (#2 earner: CPM 1.79)
+            "int-63715", // AD 3 (CPM 1.48)
+            "int-63716", // AD 4 (CPM 1.42)
+            "63721"      // AD 7 (Rewarded)
         ];
 
         // Verified ആയ ശേഷം കാണിക്കുന്ന 2 Sensi Slots
@@ -270,14 +267,15 @@
             },
             {
                 slot: 2,
-                title: "SLOT 2 • DJ  SENSI",
-                subtitle: "JIVAN SENSJ • 260 MB",
+                title: "SLOT 2 • DJ SENSI",
+                subtitle: "JIVAN SENSI • 26 MB",
                 thumbnail: "https://i.ibb.co/XrYWJnPg/f33c650cca081ab3efca65b522dbb04e.jpg",
                 url: "https://t.me/+Vohpk5OLYvoyNGI9"
             }
         ];
 
-        const TOTAL_ADS_REQUIRED = ADSGRAM_BLOCK_IDS.length; // 8
+        const TOTAL_ADS_REQUIRED = ADSGRAM_BLOCK_IDS.length; // 5
+        const COOLDOWN_SECONDS = 6; // Short enough so users don't leave
 
         let currentAdStep = 0;
         let isAdLoading = false;
@@ -347,7 +345,12 @@
             if (window.Adsgram) {
                 try {
                     const AdController = window.Adsgram.init({ blockId: currentBlockId });
-                    AdController.show().then(() => {
+                    AdController.show().then((result) => {
+                        if (result && result.done === false) {
+                            showToast("Please watch the full ad to continue.", "error");
+                            resetAdBtnState();
+                            return;
+                        }
                         onAdSuccess();
                     }).catch((error) => {
                         console.warn("Adsgram execution failed/dismissed:", error);
@@ -395,7 +398,7 @@
         }
 
         function startCoolDown() {
-            coolDownTimer = 5;
+            coolDownTimer = COOLDOWN_SECONDS;
             updateUI();
 
             if (coolDownInterval) clearInterval(coolDownInterval);
